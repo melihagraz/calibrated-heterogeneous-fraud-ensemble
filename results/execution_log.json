@@ -1,0 +1,120 @@
+{
+  "timestamp": "2026-11-28 12:58:10",
+  "elapsed_seconds": 2471.31,
+  "python": "3.11.9",
+  "os": "Windows-10-10.0.26200-SP0",
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.0",
+    "xgboost": "3.2.0"
+  },
+  "config": {
+    "protocol_version": "1.0_locked_2026-11-28",
+    "dataset": "C:\\research\\Ayse\\ikincihile_tum.csv",
+    "outer_cv": {
+      "n_repeats": 10,
+      "n_splits": 5,
+      "base_seed": 202600,
+      "grouping": "conservative_verified_plus_dup_clusters"
+    },
+    "inner_cv": {
+      "n_splits": 3
+    },
+    "primary_metric": "pr_auc",
+    "secondary_metrics": [
+      "roc_auc",
+      "brier",
+      "log_loss",
+      "balanced_accuracy",
+      "mcc",
+      "weighted_f1",
+      "precision_fraud",
+      "recall_fraud",
+      "specificity",
+      "f1_fraud",
+      "accuracy",
+      "review_rate"
+    ],
+    "threshold_rules": [
+      "fixed_0.50",
+      "validation_balanced",
+      "validation_recall_0.80",
+      "validation_budget_0.20",
+      "prevalence_0.333"
+    ],
+    "candidate": {
+      "name": "C1_QuantileBlend_Shrinkage",
+      "base_learners": {
+        "extra_trees": {
+          "imputer": "median",
+          "n_estimators": 200,
+          "tuning_grid": {
+            "max_features": [
+              "sqrt",
+              0.7
+            ],
+            "min_samples_leaf": [
+              1,
+              2,
+              4
+            ],
+            "class_weight": [
+              "balanced",
+              "balanced_subsample"
+            ]
+          }
+        },
+        "quantile_elasticnet_lr": {
+          "imputer": "median",
+          "scaler": "QuantileTransformer(n_quantiles=min(100, n_train), output_distribution='normal')",
+          "tuning_grid": {
+            "C": [
+              0.1,
+              0.3,
+              1.0
+            ],
+            "l1_ratio": [
+              0.0,
+              0.5
+            ]
+          }
+        },
+        "hist_gb": {
+          "imputer": "median",
+          "learning_rate": 0.04,
+          "max_iter": 250,
+          "max_leaf_nodes": 9,
+          "min_samples_leaf": 15,
+          "l2_regularization": 2.0
+        },
+        "xgboost_reg": {
+          "n_estimators": 300,
+          "max_depth": 3,
+          "learning_rate": 0.025,
+          "min_child_weight": 3,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "gamma": 0.1,
+          "reg_alpha": 0.05,
+          "reg_lambda": 2.0
+        }
+      },
+      "calibration": "out_of_fold_sigmoid_per_base_learner",
+      "meta_learner": "convex_logloss_blend_with_equal_weight_l2_shrinkage",
+      "shrinkage_alpha_grid": [
+        0.01,
+        0.1,
+        0.5,
+        2.0,
+        10.0
+      ]
+    }
+  },
+  "n_unique_groups": 405,
+  "forced_duplicate_clusters": {
+    "46_47": "DUP_CLUSTER::46_47",
+    "300_301": "DUP_CLUSTER::300_301"
+  }
+}
