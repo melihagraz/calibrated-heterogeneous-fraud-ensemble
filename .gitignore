@@ -1,0 +1,11 @@
+ikincihile_tum.csv
+*.xlsx
+*.xls
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+locked_outputs/locked_oof_predictions.csv
+
