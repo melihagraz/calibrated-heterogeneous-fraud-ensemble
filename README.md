@@ -69,7 +69,9 @@ change only the `ROOT` constants and the `dataset` entry in
 
 ## Citation and archival DOI
 
-Please cite the associated article when it becomes available. A versioned
-archival DOI will be added after the GitHub release is deposited with Zenodo.
+The versioned reproducibility archive is available from Zenodo:
+<https://doi.org/10.5281/zenodo.24642405>.
+
+Please also cite the associated article when it becomes available.
 
 
